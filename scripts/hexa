@@ -1,0 +1,23 @@
+#!/usr/bin/env perl
+# hexa - preview a hex color as the wezterm background, restore on Enter
+use strict;
+use warnings;
+
+my $arg = shift @ARGV
+    or die "Usage: hexa <hex-color>   e.g. hexa e4e4e5  or  hexa '#e4e4e5'\n";
+
+(my $hex = lc $arg) =~ s/^#//;
+
+die "Error: '$arg' is not a valid 6-digit hex color\n"
+    unless $hex =~ /^[0-9a-f]{6}$/;
+
+my ($r, $g, $b) = map { hex($_) } $hex =~ /(..)(..)(..)/;
+
+printf "\033]11;#%s\007", $hex;
+
+print "hex: #$hex\n";
+print "rgb: $r, $g, $b\n\n";
+print "Press Enter to restore...";
+<STDIN>;
+
+printf "\033]111\007";
