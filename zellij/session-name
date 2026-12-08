@@ -30,6 +30,9 @@ my @numbers = (
     "thirty-two",
     "fourty",
     "fourty-four",
+    "a hundred",
+    "a thousand",
+    "ten thousand",
 );
 
 my @adjectives = (
@@ -41,8 +44,9 @@ my @adjectives = (
     "abstract",
     "concrete",
     "sacred",
-    "esoteric",
+    "great",
     "occult",
+    "twisted",
 );
 
 my @nouns = (
@@ -63,6 +67,10 @@ my @nouns = (
     "river",
     "rock",
     "wind",
+    "fire",
+    "thunder",
+    "compassion",
+    "abyss",
 );
 
 sub conjugate {
