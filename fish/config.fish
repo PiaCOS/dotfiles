@@ -21,6 +21,10 @@ if status is-interactive
     fish_add_path $HOME/jdk-21.0.5+11
     # Used for Unity (might delete at some point)
     fish_add_path /usr/local/share/dotnet
+    # uv
+    fish_add_path "/home/elco/.local/bin"
+    # haskell
+    fish_add_path -g $HOME/.cabal/bin $HOME/.ghcup/bin
 
     fish_add_path $HOME/Dev/dotfiles/scripts
 
@@ -34,7 +38,7 @@ if status is-interactive
     set -gx EDITOR helix
     set -gx EDITOR hx
 
-    set -q GHCUP_INSTALL_BASE_PREFIX[1]; or set GHCUP_INSTALL_BASE_PREFIX $HOME ; set -gx PATH $HOME/.cabal/bin /home/elco/.ghcup/bin $PATH # ghcup-env
+    # set -q GHCUP_INSTALL_BASE_PREFIX[1]; or set GHCUP_INSTALL_BASE_PREFIX $HOME ; set -gx PATH $HOME/.cabal/bin /home/elco/.ghcup/bin $PATH # ghcup-env
 
     # ---------------------------------------------------
     # ALIAS STUFF
@@ -48,6 +52,9 @@ if status is-interactive
     abbr drop "dropdb -h localhost -U odoo (dbs)"
     abbr ff "fg %(jobs | fgf)"
     abbr opendiff "hx (git diff --name-only HEAD~)"
+    # X^!  = le commit seul X~1..X
+    # @{u} = upstream de la branche
+    abbr cooldiff "git range-diff HEAD^! @{u}^!"
 
     # used to sudo last command
     abbr !! --position anywhere --function last_history_item
@@ -131,9 +138,7 @@ if status is-interactive
     end
 end
 
-# uv
-fish_add_path "/home/elco/.local/bin"
 
-# bun
-set --export BUN_INSTALL "$HOME/.bun"
-set --export PATH $BUN_INSTALL/bin $PATH
+# # bun
+# set --export BUN_INSTALL "$HOME/.bun"
+# set --export PATH $BUN_INSTALL/bin $PATH
