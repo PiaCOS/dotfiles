@@ -1,0 +1,28 @@
+/* Couleurs reprises du bar {} de i3/config */
+* {
+    font-family: "Maple Mono NF";
+    font-size: 9.5pt;
+    min-height: 0;
+    border: none;
+    border-radius: 0;
+}
+
+window#waybar {
+    /* le dernier chiffre = opacité, < 1 pour que le blur de niri se voie */
+    background: rgba(27, 24, 24, 0.80);
+    color: #f4ecec;
+}
+
+#workspaces button {
+    padding: 0 6px;
+    min-width: 0;
+    color: #f4ecec;
+    background: transparent;
+}
+#workspaces button.active   { background: #a1a1a1; color: #1b1818; }
+#workspaces button.urgent   { background: #fd2693; color: #f4ecec; }
+#workspaces button:hover    { box-shadow: none; text-shadow: none; background: #494444; }
+
+#custom-sep    { color: #717171; padding: 0 4px; }
+#custom-reboot { color: #aa44dd; padding-right: 6px; }
+#custom-lune-prev { padding-right: 6px; }

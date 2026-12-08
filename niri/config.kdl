@@ -1,0 +1,157 @@
+// niri — config minimale pour tester. Doc : https://github.com/YaLTeR/niri/wiki/Configuration:-Introduction
+// Le fichier est rechargé automatiquement à chaque sauvegarde.
+
+input {
+    keyboard {
+        xkb {
+            // Keymap dumpé depuis i3 (be + caps→ctrl + remaps xmodmap), cf. SETUP.md.
+            // Si le fichier manque, niri retombe sur layout/options ci-dessous.
+            file "~/.config/niri/keymap.xkb"
+            layout "be"
+            options "ctrl:nocaps"
+        }
+    }
+    touchpad {
+        tap
+    }
+}
+
+output "eDP-1" {
+    scale 1
+}
+
+layout {
+    gaps 24
+    center-focused-column "never"
+    preset-column-widths {
+        proportion 0.33333
+        proportion 0.5
+        proportion 0.66667
+    }
+    default-column-width { proportion 0.5; }
+    focus-ring {
+        width 2
+        active-color "#5485b8"
+        inactive-color "#585050"
+    }
+}
+
+prefer-no-csd
+screenshot-path "~/Pictures/Screenshots/%Y-%m-%d-%H%M%S.png"
+
+environment {
+    ELECTRON_OZONE_PLATFORM_HINT "auto"
+}
+
+spawn-sh-at-startup "swaybg -m fill -i ~/Dev/dotfiles/cloud2.jpg"
+spawn-at-startup "waybar"
+spawn-at-startup "dunst"
+spawn-at-startup "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"
+spawn-sh-at-startup "swayidle -w timeout 600 'swaylock -f -c 1b1818' timeout 900 'niri msg action power-off-monitors' before-sleep 'swaylock -f -c 1b1818'"
+
+// Blur derrière fuzzel et la barre (il faut que leur fond soit semi-transparent).
+// xray false = floute les fenêtres en dessous, pas juste le wallpaper.
+layer-rule {
+    match namespace="^launcher$"
+    background-effect {
+        blur true
+        xray false
+    }
+}
+
+layer-rule {
+    match namespace="^waybar$"
+    background-effect {
+        blur true
+    }
+}
+
+window-rule {
+    match app-id=r#"pavucontrol"#
+    open-floating true
+}
+
+binds {
+    Mod+F1 { show-hotkey-overlay; }
+
+    // Apps
+    Mod+Return { spawn "wezterm"; }
+    Mod+D { spawn "fuzzel"; }
+    Mod+W { spawn "zen-browser"; }
+    Mod+N { spawn "thunar"; }
+    Mod+Ctrl+L { spawn-sh "swaylock -f -c 1b1818"; }
+
+    Mod+Q { close-window; }
+    Mod+T { toggle-overview; }
+    Mod+Shift+E { quit; }
+
+    // Focus / déplacement (colonnes à gauche-droite, fenêtres/workspaces en haut-bas)
+    Mod+H { focus-column-left; }
+    Mod+L { focus-column-right; }
+    Mod+J { focus-window-or-workspace-down; }
+    Mod+K { focus-window-or-workspace-up; }
+    Mod+Shift+H { move-column-left; }
+    Mod+Shift+L { move-column-right; }
+    Mod+Shift+J { move-window-down-or-to-workspace-down; }
+    Mod+Shift+K { move-window-up-or-to-workspace-up; }
+
+    // Multi-écran
+    Mod+Alt+H { focus-monitor-left; }
+    Mod+Alt+L { focus-monitor-right; }
+    Mod+Alt+Shift+H { move-workspace-to-monitor-left; }
+    Mod+Alt+Shift+L { move-workspace-to-monitor-right; }
+
+    // Colonnes
+    Mod+BracketLeft { consume-or-expel-window-left; }
+    Mod+BracketRight { consume-or-expel-window-right; }
+    Mod+E { toggle-column-tabbed-display; }
+    Mod+R { switch-preset-column-width; }
+    Mod+C { center-column; }
+    Mod+F { maximize-column; }
+    Mod+Shift+F { fullscreen-window; }
+    Mod+Shift+Space { toggle-window-floating; }
+    Mod+Space { switch-focus-between-floating-and-tiling; }
+
+    // Workspaces (rangée du haut AZERTY belge)
+    Mod+Tab { focus-workspace-down; }
+    Mod+Shift+Tab { focus-workspace-up; }
+    Mod+Ampersand { focus-workspace 1; }
+    Mod+Eacute { focus-workspace 2; }
+    Mod+Quotedbl { focus-workspace 3; }
+    Mod+Apostrophe { focus-workspace 4; }
+    Mod+Parenleft { focus-workspace 5; }
+    Mod+Section { focus-workspace 6; }
+    Mod+Egrave { focus-workspace 7; }
+    Mod+Exclam { focus-workspace 8; }
+    Mod+Ccedilla { focus-workspace 9; }
+    Mod+Shift+Ampersand { move-column-to-workspace 1; }
+    Mod+Shift+Eacute { move-column-to-workspace 2; }
+    Mod+Shift+Quotedbl { move-column-to-workspace 3; }
+    Mod+Shift+Apostrophe { move-column-to-workspace 4; }
+    Mod+Shift+Parenleft { move-column-to-workspace 5; }
+    Mod+Shift+Section { move-column-to-workspace 6; }
+    Mod+Shift+Egrave { move-column-to-workspace 7; }
+    Mod+Shift+Exclam { move-column-to-workspace 8; }
+    Mod+Shift+Ccedilla { move-column-to-workspace 9; }
+
+    // Molette
+    Mod+WheelScrollDown cooldown-ms=150 { focus-workspace-down; }
+    Mod+WheelScrollUp cooldown-ms=150 { focus-workspace-up; }
+    Mod+Shift+WheelScrollDown { focus-column-right; }
+    Mod+Shift+WheelScrollUp { focus-column-left; }
+
+    // Screenshots
+    Print { screenshot; }
+    Shift+Print { screenshot-window; }
+
+    // Média (scripts i3 réutilisés, ils sont compatibles Wayland)
+    XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "~/.config/i3/scripts/volume_brightness.sh volume_up"; }
+    XF86AudioLowerVolume allow-when-locked=true { spawn-sh "~/.config/i3/scripts/volume_brightness.sh volume_down"; }
+    XF86AudioMute allow-when-locked=true { spawn-sh "~/.config/i3/scripts/volume_brightness.sh volume_mute"; }
+    XF86AudioMicMute allow-when-locked=true { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SOURCE@" "toggle"; }
+    XF86AudioPlay allow-when-locked=true { spawn "playerctl" "play-pause"; }
+    XF86AudioNext allow-when-locked=true { spawn "playerctl" "next"; }
+    XF86AudioPrev allow-when-locked=true { spawn "playerctl" "previous"; }
+    XF86MonBrightnessUp allow-when-locked=true { spawn-sh "~/.config/i3/scripts/volume_brightness.sh brightness_up"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn-sh "~/.config/i3/scripts/volume_brightness.sh brightness_down"; }
+}

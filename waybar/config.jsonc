@@ -1,0 +1,97 @@
+// Barre façon i3bar : mêmes blocs que ~/.config/i3/i3blocks.conf, mêmes scripts.
+{
+  "layer": "top",
+  "position": "top",
+  "height": 20,
+  "spacing": 0,
+  "modules-left": [
+    "niri/workspaces"
+  ],
+  "modules-right": [
+    "custom/sep",
+    "custom/ping",
+    "custom/sep",
+    "custom/memory",
+    "custom/sep",
+    "custom/cpu",
+    "custom/sep",
+    "custom/temp",
+    "custom/sep",
+    "custom/battery",
+    "custom/sep",
+    "custom/volume",
+    "custom/sep",
+    "custom/lune-prev",
+    "custom/lune-next",
+    "custom/sep",
+    "custom/time",
+    "custom/sep",
+    "custom/reboot"
+  ],
+  "niri/workspaces": {
+    "format": "{icon}",
+    "format-icons": {
+      "1": "一",
+      "2": "二",
+      "3": "三",
+      "4": "四",
+      "5": "五",
+      "6": "六",
+      "7": "七",
+      "8": "八",
+      "9": "九",
+      "10": "十",
+      "default": "∇"
+    }
+  },
+  "custom/sep": {
+    "format": "::",
+    "tooltip": false
+  },
+  "custom/ping": {
+    "exec": "~/.config/i3/scripts/ping44",
+    "interval": 5,
+    "format": "ms::{}"
+  },
+  "custom/memory": {
+    "exec": "~/.config/i3/scripts/memory",
+    "interval": 2,
+    "format": "mem::{}"
+  },
+  "custom/cpu": {
+    "exec": "~/.config/i3/scripts/cpu_usage",
+    "interval": 2,
+    "format": "cpu::{}"
+  },
+  "custom/temp": {
+    "exec": "~/.config/i3/scripts/temperature 2>/dev/null",
+    "interval": 30,
+    "format": "temp::{}"
+  },
+  "custom/battery": {
+    "exec": "~/.config/i3/scripts/battery2",
+    "interval": 30,
+    "format": "bat::{}"
+  },
+  "custom/volume": {
+    "exec": "~/.config/i3/scripts/volume",
+    "interval": 2
+  },
+  "custom/lune-prev": {
+    "exec": "lune prev",
+    "interval": 120
+  },
+  "custom/lune-next": {
+    "exec": "lune next",
+    "interval": 120
+  },
+  "custom/time": {
+    "exec": "~/.config/i3/scripts/date",
+    "interval": 1
+  },
+  "custom/reboot": {
+    "format": ":3",
+    "on-click": "reboot",
+    "tooltip": false
+  }
+}
