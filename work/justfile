@@ -5,7 +5,7 @@ default:
 BIN := "community/odoo-bin"
 PORT := "8869"
 DB := "default_db"
-DEV := "xml,qweb"
+DEV := "xml,qweb,pudb"
 
 COMMUNITY_ADDONS := "community/addons"
 ENTERPRISE_ADDONS := "community/addons,enterprise"
@@ -64,29 +64,71 @@ echo-random:
     @echo {{RANDOM_MODULES}}
 
 
+# -------- Claude Firejail -------- #
+
+# Run claude in firejail
+claudejail:
+    firejail --profile=~/.config/firejail/claude.profile --whitelist=$PWD claude
+
+
+# -------- Pylog -------- #
+
+# Run pylog according to the config
+pylog:
+    uv run pylog ./pylog.toml
+
+# Install pylog in the venv
+pylog-install:
+    uv pip install -e ./pylog
+
+# Clean all pylog decorators
+pylog-clean:
+    uv run pylog clean .
+
+# See pylog output
+pylog-see:
+    tail -f ./pylog.log
+
 # -------- ODOO Recipes :: Runners -------- #
 
 # Run community Odoo
 run:
     uv run {{BIN}} --addons-path={{COMMUNITY_ADDONS}} --dev={{DEV}} {{DB_ARGS}} \
+        -u all \
         --http-port={{PORT}}
 
 # Run enterprise Odoo
 run-e:
     uv run {{BIN}} --addons-path={{ALL_ADDONS}} --dev={{DEV}} {{DB_ARGS}} \
+        -u all \
         --http-port={{PORT}}
 
 # Run community Odoo with -d DB
 drun DB='$(just fzf-dbs)':
     uv run {{BIN}} --addons-path={{COMMUNITY_ADDONS}} --dev={{DEV}} {{DB_ARGS}} \
         --http-port={{PORT}} \
+        -u all \
         -d {{DB}}
 
 # Run enterprise Odoo with -d DB
 drun-e DB='$(just fzf-dbs)':
     uv run {{BIN}} --addons-path={{ALL_ADDONS}} --dev={{DEV}} {{DB_ARGS}} \
         --http-port={{PORT}} \
+        -u all \
         -d {{DB}}
+
+# Debug enterprise Odoo with -d DB
+debug-server DB='$(just fzf-dbs)':
+    PUDB_TTY=$(cat /tmp/pudb_tty) \
+    PYTHONBREAKPOINT=pudb.set_trace \
+    uv run {{BIN}} --addons-path={{ALL_ADDONS}} --dev={{DEV}} {{DB_ARGS}} \
+        --http-port={{PORT}} \
+        -u all \
+        -d {{DB}}
+
+# Setup for pudb listener
+debug-listener:
+    tty > /tmp/pudb_tty; sleep infinity
 
 
 # -------- ODOO Recipes :: Installers -------- #
@@ -181,33 +223,20 @@ test-porcelain modules_to_install test_tags DB='$(just fzf-dbs)':
 o-owl3-migrate:
     uv run {{BIN}} upgrade_code --script owl3-migration.py --addons-path={{ALL_ADDONS}}
 
-# My Subscription Task quick setup
-o-mysubscription:
+# Studio quick setup
+o-studio-task:
     uv run {{BIN}} --addons-path={{ALL_ADDONS}} --dev={{DEV}} --http-port={{PORT}} {{DB_ARGS}} \
-        -d mysubscription_db \
-        -i crm,sale_management,hr,contacts,mysubscription \
-        -u crm,sale_management,hr,contacts,mysubscription \
-        --with-demo
-
-# My Subscription Task quick setup
-o-mysubscription-max:
-    uv run {{BIN}} --addons-path={{ALL_ADDONS}} --dev={{DEV}} --http-port={{PORT}} {{DB_ARGS}} \
-        -d mysubscription_max_db \
-        -i crm,sale_management,hr,contacts,mysubscription,ai,purchase,crm \
-        -u crm,sale_management,hr,contacts,mysubscription,ai,purchase,crm \
-        --with-demo
-
-# My Subscription Task quick setup 2
-o-mysubscription-community:
-    uv run {{BIN}} --addons-path={{COMMUNITY_ADDONS}} --dev={{DEV}} --http-port={{PORT}} {{DB_ARGS}} \
-        -d mysubscription_community_db \
-
-# Studio reorder quick setup
-o-studio-reorder:
-    uv run {{BIN}} --addons-path={{ALL_ADDONS}} --dev={{DEV}} --http-port={{PORT}} {{DB_ARGS}} \
-        -d studio_reorder_db \
+        -d studio_task_db \
         -i web_studio,hr,logger \
         -u web_studio,hr,logger
+
+# Studio cards quick setup
+o-studio-cards:
+    uv run {{BIN}} --addons-path={{ALL_ADDONS}} --dev={{DEV}} --http-port={{PORT}} {{DB_ARGS}} \
+        -d studio_cards_db \
+        -i web_studio,hr,logger,project,crm,api_doc,room \
+        -u web_studio,hr,logger,project,crm,api_doc,room \
+        --with-demo
 
 # launch all studio tests
 o-studio-tests log_level="info":
@@ -222,5 +251,20 @@ o-studio-tests log_level="info":
 o-piaddons:
     uv run {{BIN}} --addons-path={{ALL_ADDONS}} --dev={{DEV}} --http-port={{PORT}} {{DB_ARGS}} \
         -d piaddons_db \
-        -i web_studio,hr,logger,piajs \
-        -u web_studio,hr,logger,piajs
+        -i web_studio,api_doc,hr,logger,piajs \
+        -u web_studio,api_doc,hr,logger,piajs
+
+# Quick 18
+o-18:
+    VIRTUAL_ENV=./.venv-18 \
+    uv run {{BIN}} --addons-path={{ALL_ADDONS}} --dev={{DEV}} --http-port={{PORT}} {{DB_ARGS}} \
+        -d 18_db \
+        -i hr \
+        -u hr
+
+# Quick master
+o-master:
+    uv run {{BIN}} --addons-path={{ALL_ADDONS}} --dev={{DEV}} --http-port={{PORT}} {{DB_ARGS}} \
+        -d master_db \
+        -i hr \
+        -u hr
