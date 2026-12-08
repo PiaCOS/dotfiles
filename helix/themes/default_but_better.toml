@@ -29,7 +29,7 @@
 
 "tag" = { fg = "almond", modifiers = ["bold"] }
 
-"comment" = { fg = "sirocco", modifiers = ["italic"] }
+"comment" = { fg = "sirocco", modifiers = ["italic", "underlined"] }
 
 "constant" = "white"
 "constant.builtin" = "white"

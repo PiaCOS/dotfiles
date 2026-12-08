@@ -180,6 +180,7 @@
     (tab "jump_forward")
     (S-tab "jump_backward")
     (space
+      (G ":review-hunks")
       (z
         (z "rotate_view")
         (v "vsplit")
@@ -190,7 +191,9 @@
         (left "jump_view_left"))
       (B
         (l ":blame-line")
-        (L ":show-commit-for-line"))
+        (L ":show-commit-for-line")
+        (f ":review-files")
+        (/ ":review-grep-prompt"))
       (c
         (c ":cd -- -")
         (p ":cd ..")
@@ -202,10 +205,10 @@
         (s ":go-web_studio")
         (w ":go-web")
         (a ":go-api-doc")
+        (d ":go-dotfiles")
         (m ":go-mysubscription"))
       (o
-        (t ":owl-peek"))
-      (d ":go-dotfiles"))
+        (t ":owl-peek")))
     (g
       (g "goto_word")
       (G "goto_file_start")))
