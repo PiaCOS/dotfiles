@@ -63,6 +63,7 @@ bindcode $mod+16    workspace  $ws7
 bindcode $mod+17    workspace  $ws8
 bindcode $mod+18    workspace  $ws9
 bindcode $mod+19    workspace  $ws10
+bindcode $mod+20    workspace  $ws11
 
 # switch to workspace with numpad keys
 # bindcode $mod+87 workspace $ws1
@@ -99,6 +100,7 @@ bindcode $mod+Shift+16    move container to workspace  $ws7
 bindcode $mod+Shift+17    move container to workspace  $ws8
 bindcode $mod+Shift+18    move container to workspace  $ws9
 bindcode $mod+Shift+19    move container to workspace  $ws10
+bindcode $mod+Shift+20    move container to workspace  $ws11
 
 # move focused container to workspace with numpad keys
 # bindcode $mod+Shift+Mod2+87     move container to workspace  $ws1
@@ -212,6 +214,7 @@ mode "move_workspace" {
         bindcode $mod+17    workspace  $ws8
         bindcode $mod+18    workspace  $ws9
         bindcode $mod+19    workspace  $ws10
+        bindcode $mod+20    workspace  $ws11
 
         # back to normal: Enter or Escape
         bindsym Return mode "default"
@@ -243,7 +246,7 @@ bindsym $mod+Shift+e exec --no-startup-id ~/.config/i3/scripts/powermenu
 # lock by blurring the screen:
 bindsym $mod+Control+l exec --no-startup-id ~/.config/i3/scripts/blur-lock
 # lock in case after sleep
-exec --no-startup-id xss-lock -l ~/.config/i3/scripts/blur-lock
+# exec --no-startup-id xss-lock -l ~/.config/i3/scripts/blur-lock
 
 # reload the configuration file
 bindsym $mod+Shift+c reload
@@ -322,28 +325,8 @@ set $ws7 "7:七"
 set $ws8 "8:八"
 set $ws9 "9:九"
 set $ws10 "10:十"
+set $ws11 "11:∇"
 
-# set $ws1 "1:☰"
-# set $ws2 "2:☱"
-# set $ws3 "3:☲"
-# set $ws4 "4:☳"
-# set $ws5 "5:☴"
-# set $ws6 "6:☵"
-# set $ws7 "7:☶"
-# set $ws8 "8:☷"
-# set $ws9 "9:⚊"
-# set $ws10 "10:⚋"
-
-# set $ws1 "1:䷀"
-# set $ws2 "2:䷁"
-# set $ws3 "3:䷂"
-# set $ws4 "4:䷃"
-# set $ws5 "5:䷄"
-# set $ws6 "6:䷅"
-# set $ws7 "7:䷆"
-# set $ws8 "8:䷇"
-# set $ws9 "9:䷈"
-# set $ws10 "10:䷉"
 
 
 # -----------------------------------------------------------------------------
@@ -479,15 +462,20 @@ bindsym $mod+t exec --no-startup-id rofi -show window
 # -----------------------------------------------------------------------------
 
 # Screen blanck (=Idle): 10min | turn off display: 15min
-exec --no-startup-id xset s 600 dpms 900 900 900
+# exec --no-startup-id xset s 600 dpms 900 900 900
 # exec --no-startup-id xset s 6000 dpms 9000 9000 9000
 
 # Lock screen after 10 minutes of idle
-exec --no-startup-id xss-lock \
-        --notifier "notify-send 'Locking soon' 'Screen will lock in 30 seconds'" \
-        --notifier-delay 30 \
-        -- i3lock -c 000000
+# exec --no-startup-id xss-lock \
+#         --notifier "notify-send 'Locking soon' 'Screen will lock in 30 seconds'" \
+#         --notifier-delay 30 \
+#         -- i3lock -c 000000
 
+# Warn at 9.5 min idle, lock at 10 min, display off at 15 min
+exec --no-startup-id xset s 570 30 dpms 900 900 900
+exec --no-startup-id xss-lock -l \
+        -n "notify-send 'Locking soon' 'Screen will lock in 30 seconds'" \
+        -- ~/.config/i3/scripts/blur-lock
 # Notify battery status
 exec --no-startup-id $HOME/.config/i3/scripts/battery_warn.sh
 
