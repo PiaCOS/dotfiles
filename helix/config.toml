@@ -12,7 +12,8 @@ popup-border = "all"
 trim-trailing-whitespace = true
 rainbow-brackets = true
 preview-completion-insert = false
-clipboard-provider = "x-clip"
+# clipboard-provider = "x-clip"
+clipboard-provider = "wayland"
 
 
 [editor.inline-diagnostics]

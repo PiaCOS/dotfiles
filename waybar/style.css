@@ -16,9 +16,26 @@ window#waybar {
 #workspaces button {
     padding: 0 6px;
     min-width: 0;
+    margin: 2px 2px;
+    border-radius: 999px;
     color: #f4ecec;
     background: transparent;
 }
+/* dynamic workspaces (Greek names from niri/ws-greek, or unnamed → index) in purple when not active */
+#workspaces button#niri-workspace-Φ:not(.active),
+#workspaces button#niri-workspace-Ψ:not(.active),
+#workspaces button#niri-workspace-Λ:not(.active),
+#workspaces button#niri-workspace-Μ:not(.active),
+#workspaces button#niri-workspace-Α:not(.active),
+#workspaces button#niri-workspace-Β:not(.active),
+#workspaces button#niri-workspace-Γ:not(.active),
+#workspaces button#niri-workspace-Δ:not(.active),
+#workspaces button#niri-workspace-1:not(.active),
+#workspaces button#niri-workspace-2:not(.active),
+#workspaces button#niri-workspace-3:not(.active),
+#workspaces button#niri-workspace-4:not(.active),
+#workspaces button#niri-workspace-5:not(.active),
+#workspaces button#niri-workspace-6:not(.active) { color: #aa44dd; }
 #workspaces button.active   { background: #a1a1a1; color: #1b1818; }
 #workspaces button.urgent   { background: #fd2693; color: #f4ecec; }
 #workspaces button:hover    { box-shadow: none; text-shadow: none; background: #494444; }

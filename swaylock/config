@@ -1,0 +1,11 @@
+hide-keyboard-layout
+
+# violet = ANSI green of wezterm/colors/helix_default.toml (INFO in logs)
+ring-color=9c75dd
+key-hl-color=d5a8e3
+caps-lock-key-hl-color=d5a8e3
+
+# wrong password: slightly orange yellow (honey)
+ring-wrong-color=efba5d
+inside-wrong-color=efba5dc0
+text-wrong-color=1b1818

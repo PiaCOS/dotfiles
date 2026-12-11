@@ -1,0 +1,38 @@
+layer-rule {
+    match namespace="^launcher$"
+    background-effect {
+        blur true
+        xray false
+    }
+}
+
+layer-rule {
+    match namespace="^waybar$"
+    background-effect {
+        blur true
+    }
+}
+
+window-rule {
+    geometry-corner-radius 8
+    clip-to-geometry true
+}
+
+window-rule {
+    match is-floating=true
+    baba-is-float true
+
+}
+
+window-rule {
+    match app-id=r#"pavucontrol"#
+    open-floating true
+}
+
+window-rule {
+  match app-id="^org\\.wezfurlong\\.wezterm$"
+    background-effect {
+        blur true
+    }
+    tiled-state true
+}

@@ -230,12 +230,20 @@ o-studio-task:
         -i web_studio,hr,logger \
         -u web_studio,hr,logger
 
+# MySubscription quick setup
+o-mysubscription:
+    uv run {{BIN}} --addons-path={{ALL_ADDONS}} --dev={{DEV}} --http-port={{PORT}} {{DB_ARGS}} \
+        -d mysubscription_db \
+        -i mysubscription,mysubscription_enterprise,hr,logger,project,crm,api_doc,room \
+        -u mysubscription,mysubscription_enterprise,hr,logger,project,crm,api_doc,room \
+        --with-demo
+
 # Studio cards quick setup
 o-studio-cards:
     uv run {{BIN}} --addons-path={{ALL_ADDONS}} --dev={{DEV}} --http-port={{PORT}} {{DB_ARGS}} \
         -d studio_cards_db \
-        -i web_studio,hr,logger,project,crm,api_doc,room \
-        -u web_studio,hr,logger,project,crm,api_doc,room \
+        -i web_studio,hr,logger,project,crm,api_doc,room,planning \
+        -u web_studio,hr,logger,project,crm,api_doc,room,planning \
         --with-demo
 
 # launch all studio tests

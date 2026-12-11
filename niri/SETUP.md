@@ -49,3 +49,8 @@ Liste les écrans si tu veux en configurer un (bloc `output` dans `config.kdl`) 
 ```sh
 niri msg outputs
 ```
+
+Remove keyboard name display on lock
+```sh
+ln -sfn ~/Dev/dotfiles/swaylock ~/.config/swaylock
+```

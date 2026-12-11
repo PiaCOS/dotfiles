@@ -1410,7 +1410,7 @@ xkb_symbols "pc+be+inet(evdev)+ctrl(nocaps)" {
     key <LFSH> {         [         Shift_L ] };
     key <BKSL> {
         type= "FOUR_LEVEL",
-        symbols[Group1]= [              mu,        sterling,      dead_grave,      dead_breve ]
+        symbols[Group1]= [              Greek_lambda,        sterling,      dead_grave,      dead_breve ]
     };
     key <AB01> {
         type= "FOUR_LEVEL_SEMIALPHABETIC",

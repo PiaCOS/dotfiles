@@ -1,0 +1,94 @@
+layout {
+    gaps 16
+    center-focused-column "never"
+    always-center-single-column
+    empty-workspace-above-first
+    default-column-display "tabbed"
+    background-color "#545454"
+    // fullscreen-backdrop-color "#000000ff"
+
+    preset-column-widths {
+        proportion 0.33333
+        proportion 0.5
+        proportion 0.66667
+    }
+
+    default-column-width { proportion 0.5; }
+
+    preset-window-heights {
+        proportion 0.33333
+        proportion 0.5
+        proportion 0.66667
+    }
+
+    focus-ring {
+        // off
+        on
+        width 2
+        // active-gradient from="#c880ff" to="#bbddff" angle=45
+        active-gradient from="#c880ff" to="#505050" angle=225
+        inactive-gradient from="#505050" to="#808080" angle=45 relative-to="workspace-view"
+        urgent-gradient from="#800" to="#a33" angle=45
+    }
+
+    shadow {
+        // off
+        on
+        softness 2
+        spread 0
+        offset x=10 y=12
+        draw-behind-window true
+        color "#00000070"
+        // inactive-color "#00000054"
+    }
+
+    tab-indicator {
+        // off
+        on
+        hide-when-single-tab
+        place-within-column
+        gap 5
+        width 4
+        length total-proportion=1.0
+        position "right"
+        gaps-between-tabs 2
+        corner-radius 8
+        active-color "#c880ff"
+        inactive-color "gray"
+        urgent-color "blue"
+        // active-gradient from="#80c8ff" to="#bbddff" angle=45
+        // inactive-gradient from="#505050" to="#808080" angle=45 relative-to="workspace-view"
+        // urgent-gradient from="#800" to="#a33" angle=45
+    }
+
+    insert-hint {
+        // off
+        on
+        color "#ffc87f80"
+        // gradient from="#ffbb6680" to="#ffc88080" angle=45 relative-to="workspace-view"
+    }
+
+    struts {
+        // left 64
+        // right 64
+        // top 64
+        // bottom 64
+    }
+}
+// layout {
+//     gaps 24
+//     center-focused-column "never"
+//     preset-column-widths {
+//         // proportion 0.33333
+//         proportion 0.4
+//         proportion 0.5
+//         // proportion 0.66667
+//         proportion 0.6
+//     }
+//     default-column-width { proportion 0.5; }
+//     focus-ring {
+//         width 2
+//         active-color "#5485b8"
+//         inactive-color "#585050"
+//     }
+// }

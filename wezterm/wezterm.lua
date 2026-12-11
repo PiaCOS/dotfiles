@@ -50,12 +50,15 @@ local FONT_SIZE = 9.5
 config.font_size = FONT_SIZE
 config.font = wezterm.font(FONT_FAMILY)
 
+config.use_dead_keys = false
+
 -- ----------------------------------------------------
 --                      STYLING
 -- ----------------------------------------------------
 
 config.enable_tab_bar = false
 -- config.window_background_opacity = 0.85
+-- config.wayland_window_background_blur = true
 -- config.color_scheme = "Ic Green Ppl (Gogh)"
 -- config.color_scheme = "Cloud (terminal.sexy)"
 config.color_scheme_dirs = { '~/Dev/dotfiles/wezterm/colors' }
@@ -73,6 +76,25 @@ config.colors = {
 config.default_prog = { "/usr/bin/fish" }
 
 config.keys = {
+  -- copy paste on wayland
+  {
+    key = 'C',
+    mods = 'CTRL|SHIFT',
+    action = wezterm.action_callback(function(window, pane)
+      local text = window:get_selection_text_for_pane(pane)
+      if text ~= '' then
+        wezterm.background_child_process { 'wl-copy', text }
+      end
+    end),
+  },
+  {
+    key = 'V',
+    mods = 'CTRL|SHIFT',
+    action = wezterm.action_callback(function(window, pane)
+      local ok, out = wezterm.run_child_process { 'wl-paste', '--no-newline' }
+      if ok then pane:paste(out) end
+    end),
+  },
   -- was conflicting with lazygit commit keymap
   -- {
   --   key = 'Enter',
