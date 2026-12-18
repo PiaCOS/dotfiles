@@ -1,4 +1,5 @@
-// Barre façon i3bar : mêmes blocs que ~/.config/i3/i3blocks.conf, mêmes scripts.
+// Relaunch waybar:
+// pkill waybar; niri msg action spawn -- waybar
 {
   "layer": "top",
   "position": "top",

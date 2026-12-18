@@ -35,7 +35,18 @@ window#waybar {
 #workspaces button:hover    { box-shadow: none; text-shadow: none; background: #494444; }
 
 #custom-sep    { color: #717171; padding: 0 4px; }
-#custom-reboot { color: #aa44dd; padding-right: 6px; }
+/* #custom-reboot { color: #aa44dd; padding-right: 6px; } */
+#custom-reboot {
+    padding: 0 6px;
+    min-width: 0;
+    margin: 2px 2px;
+    border-radius: 999px;
+    color: #f4ecec;
+    background: linear-gradient(180deg, #ffd3ea 0%, #ff86c4 48%, #fd2693 52%, #c8106f 100%);
+    color: #1b1818;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.55);
+}
 #custom-lune-prev { padding-right: 6px; }
 
 #custom-note {
