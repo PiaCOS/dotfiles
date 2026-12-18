@@ -1,0 +1,25 @@
+#!/bin/sh
+# Grey note shown next to the workspaces in waybar (module custom/note).
+#   note some text   show "some text"
+#   note             type the note in a fuzzel prompt (also what clicking the note does)
+#   note -c          clear it (the module disappears)
+
+file="${XDG_STATE_HOME:-$HOME/.local/state}/waybar/note"
+mkdir -p "$(dirname "$file")"
+
+case "$1" in
+-c)
+    : > "$file"
+    ;;
+"")
+    # Escape in fuzzel = keep the current note
+    text=$(fuzzel --dmenu --prompt "note: " --lines 0 < /dev/null) || exit 0
+    printf '%s\n' "$text" > "$file"
+    ;;
+*)
+    printf '%s\n' "$*" > "$file"
+    ;;
+esac
+
+# custom/note has "signal": 8
+pkill -RTMIN+8 -x waybar

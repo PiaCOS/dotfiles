@@ -5,7 +5,8 @@
   "height": 20,
   "spacing": 0,
   "modules-left": [
-    "niri/workspaces"
+    "niri/workspaces",
+    "custom/note"
   ],
   "modules-right": [
     "custom/sep",
@@ -49,6 +50,15 @@
       "default": "??"
     }
   },
+  "custom/note": {
+    "exec": "grep . \"${XDG_STATE_HOME:-$HOME/.local/state}/waybar/note\" 2>/dev/null || echo ' '",
+    "interval": "once",
+    "signal": 8,
+    "escape": true,
+    "format": "{}",
+    "on-click": "~/Dev/dotfiles/scripts/note",
+    "tooltip": false
+  },
   "tray": {
     "icon-size": 14,
     "spacing": 6
@@ -60,30 +70,30 @@
   "custom/ping": {
     "exec": "~/.config/i3/scripts/ping44",
     "interval": 5,
-    "format": "ms::{}"
+    "format": "<span color='#717171'>ms::</span>{}"
   },
   "custom/memory": {
     "exec": "~/.config/i3/scripts/memory",
     "interval": 2,
-    "format": "mem::{}"
+    "format": "<span color='#717171'>mem::</span>{}"
   },
   "custom/cpu": {
     "exec": "~/.config/i3/scripts/cpu_usage",
     "interval": 2,
-    "format": "cpu::{}"
+    "format": "<span color='#717171'>cpu::</span>{}"
   },
   "custom/temp": {
     "exec": "~/.config/i3/scripts/temperature 2>/dev/null",
     "interval": 30,
-    "format": "temp::{}"
+    "format": "<span color='#717171'>temp::</span>{}"
   },
   "custom/battery": {
     "exec": "~/.config/i3/scripts/battery2",
     "interval": 30,
-    "format": "bat::{}"
+    "format": "<span color='#717171'>bat::</span>{}"
   },
   "custom/volume": {
-    "exec": "~/.config/i3/scripts/volume",
+    "exec": "~/.config/i3/scripts/volume | sed \"s/^vol::/<span color='#717171'>vol::<\\/span>/; s/<\\/span>::/<\\/span><span color='#717171'>::<\\/span>/\"",
     "interval": 2
   },
   "custom/lune-prev": {
@@ -100,7 +110,7 @@
   },
   "custom/reboot": {
     "format": ":3",
-    "on-click": "reboot",
+    "on-click": "~/.config/waybar/reboot-confirm",
     "tooltip": false
   }
 }

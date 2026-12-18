@@ -1,0 +1,4 @@
+#!/bin/sh
+choice=$(printf 'nan :x\noui, reboot :3\n' | fuzzel --dmenu --prompt "reboot ? " --lines 2 --width 22)
+[ "$choice" = "oui, reboot :3" ] && exec reboot
+exit 0
