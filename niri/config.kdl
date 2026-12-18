@@ -52,8 +52,6 @@ workspace ":O" { open-on-output "DP-1"; }
 
 // home: put ws :3 on the HDMI screen (DP-2 is the work one); no-op if not plugged
 spawn-at-startup "niri" "msg" "action" "move-workspace-to-monitor" "--reference" ":3" "HDMI-A-1"
-// Greek letter names for dynamic workspaces that get windows
-spawn-sh-at-startup "~/.config/niri/ws-greek"
 
 
 // -------- Misc ---------
