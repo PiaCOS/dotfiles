@@ -276,3 +276,13 @@ o-master:
         -d master_db \
         -i hr \
         -u hr
+
+# Convenient default values (worktree, community only)
+o-default-value:
+  uv run worktrees/master-convenient-default-values-elco/odoo-bin \
+      --addons-path=worktrees/master-convenient-default-values-elco/addons \
+      --dev={{DEV}} --http-port={{PORT}} {{DB_ARGS}} \
+      -d default_value_db \
+      -i account \
+      -u base \
+      --with-demo
