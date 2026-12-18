@@ -26,8 +26,8 @@ layout {
         on
         width 2
         // active-gradient from="#c880ff" to="#bbddff" angle=45
-        active-gradient from="#c880ff" to="#505050" angle=225
-        inactive-gradient from="#505050" to="#808080" angle=45 relative-to="workspace-view"
+        active-gradient from="#c880ff" to="#505050" angle=135
+        inactive-gradient from="#C0C0C0" to="#202020" angle=135 //relative-to="workspace-view"
         urgent-gradient from="#800" to="#a33" angle=45
     }
 

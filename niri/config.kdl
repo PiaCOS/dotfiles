@@ -65,7 +65,29 @@ environment {
     ELECTRON_OZONE_PLATFORM_HINT "auto"
 }
 
-// spawn-sh-at-startup "swaybg -m fill -i ~/Dev/dotfiles/cloud2.jpg"
+overview {
+    zoom 0.5
+    backdrop-color "#262626"
+
+    workspace-shadow {
+        // off
+        softness 4
+        spread 1
+        offset x=24 y=32
+        color "#00000050"
+    }
+}
+
+blur {
+    // off
+    passes 3
+    offset 3.0
+    noise 0.02
+    saturation 1.5
+}
+
+// spawn-sh-at-startup "swaybg -m tile -i ~/Dev/dotfiles/dots-gray.png"
+spawn-sh-at-startup "swaybg -m tile -i ~/Dev/dotfiles/ascii-gray.png"
 spawn-at-startup "waybar"
 spawn-at-startup "dunst"
 spawn-at-startup "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"
