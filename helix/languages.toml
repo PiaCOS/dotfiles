@@ -200,6 +200,16 @@ soft-wrap = { enable = true, wrap-at-text-width = true }
 text-width = 80
 # rulers = [80]
 
+[[language]]
+name = "md"
+scope = "source.md-alias"
+grammar = "markdown"
+file-types = []
+language-servers = [ "marksman", "markdown-oxide", "rumdl" ]
+indent = { tab-width = 2, unit = "  " }
+block-comment-tokens = { start = "<!--", end = "-->" }
+word-completion.trigger-length = 4
+
 # -------------------------------------------------------------
 #                           HASKELL
 # -------------------------------------------------------------
@@ -231,3 +241,19 @@ file-types = [{ glob = "*.mag" }]
 scope = "source.mag"
 comment-token = "#"
 indent = { tab-width = 4, unit = "    " }
+
+
+# -------------------------------------------------------------
+#                              C
+# -------------------------------------------------------------
+
+[[language]]
+name = "c"
+scope = "source.c"
+injection-regex = "c"
+file-types = ["c"] # TODO: ["h"]
+comment-token = "//"
+block-comment-tokens = { start = "/*", end = "*/" }
+language-servers = [ "clangd" ]
+indent = { tab-width = 4, unit = "    " }
+
