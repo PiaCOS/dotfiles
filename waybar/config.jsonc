@@ -26,8 +26,8 @@
     "custom/lune-prev",
     "custom/lune-next",
     "custom/sep",
-    "tray",
-    "custom/sep",
+    // "tray",
+    // "custom/sep",
     "custom/time",
     "custom/sep",
     "custom/reboot"
@@ -102,7 +102,7 @@
     "interval": 1
   },
   "custom/reboot": {
-    "format": ":3",
+    "format": "^^'",
     "on-click": "~/.config/waybar/reboot-confirm",
     "tooltip": false
   }
